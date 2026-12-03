@@ -27,7 +27,7 @@ log live, since `juju exec` returns output only once the command finishes.
 
 :::{csv-table}
 :header: >
-: task, command, notes
+: Task, Command, Notes
 
 Open a shell on a unit, `juju ssh <unit>`{l=shell}, "For example, `juju ssh slurmctld/0`{l=shell} opens a shell on the first `slurmctld` unit."
 Read a log file without a shell, `juju exec --unit slurmctld/0 -- cat /var/log/slurm/slurmctld.log`{l=shell}, Passes the read command through `juju exec`{l=shell} rather than opening a shell.
@@ -52,7 +52,7 @@ and need to be read them with `sudo`:
 
 :::{csv-table}
 :header: >
-: daemon, command, notes
+: Daemon, Command, Notes
 
 slurmctld, `sudo cat /var/log/slurm/slurmctld.log`{l=shell}, Path set by the `slurmctld` charm via the `SlurmctldLogFile` option.
 slurmd, `sudo cat /var/log/slurm/slurmd.log`{l=shell}, "Written on each compute node. The path is set via `SlurmdLogFile`, which the `slurmctld` charm writes into `slurm.conf`. The `slurmd` charm runs configless and takes the value from `slurmctld`."
@@ -201,7 +201,7 @@ email directly, so `slurmctld` does not block on mail delivery. A cron job shipp
 
 :::{csv-table}
 :header: >
-: source, command, notes
+: Source, Command, Notes
 
 `slurm-spool-mail`, `sudo cat /var/log/slurm-mail/slurm-spool-mail.log`{l=shell}, One entry for each spooled job notification.
 `slurm-send-mail`, `sudo cat /var/log/slurm-mail/slurm-send-mail.log`{l=shell}, "SMTP delivery attempts and errors, including rejected or invalid addresses."
@@ -235,7 +235,7 @@ mount shares on demand. It does not run a daemon of its own, so mount failures a
 
 :::{csv-table}
 :header: >
-: source, command, notes
+: Source, Command, Notes
 
 `autofs` journal, `sudo journalctl -u autofs`{l=shell}, "Mount and unmount activity for all managed shares. The charm reloads or restarts this service when the generated map changes."
 Kernel mount errors, `sudo dmesg -T | grep -iE 'nfs|ceph|lustre'`{l=shell}, "NFS, CephFS and Lustre mounts fail in the kernel, so errors surface here rather than in userspace logs."
@@ -268,7 +268,7 @@ formats its targets on ZFS, so ZFS faults are a common root cause of Lustre erro
 
 :::{csv-table}
 :header: >
-: source, command, notes
+: Source, Command, Notes
 
 Lustre target activity, `sudo dmesg -T | grep -i lustre`{l=shell}, "MGS, MDS and OSS activity is logged by the kernel."
 Kernel log file, `sudo cat /var/log/kern.log`{l=shell}, Persistent copy of Lustre target activity.
@@ -289,7 +289,7 @@ workload, so the Juju unit log is the only log they produce.
 
 :::{csv-table}
 :header: >
-: charm, command
+: Charm, Command
 
 cephfs-server-proxy, `juju debug-log --replay --include cephfs-server-proxy`{l=shell}
 lustre-server-proxy, `juju debug-log --replay --include lustre-server-proxy`{l=shell}
@@ -341,7 +341,7 @@ juju switch <k8s-controller>:identity
 
 :::{csv-table}
 :header: >
-: source, location or command, notes
+: Source, Location or Command, Notes
 
 Charm logs, `juju debug-log --replay --include authentik-server`{l=shell}, "Charm-side events for any of the three applications. Works as for machine charms. Go to {ref}`explanation-logging-juju`."
 Server workload, `kubectl -n identity logs pods/authentik-server-0 -c authentik`{l=shell}, "Web server and API output. Requires `kubectl` access to the `charmed-hpc-k8s` cloud. The unit's charm container is `-c charm`."
@@ -379,7 +379,7 @@ Ubuntu archive, so the standard package paths apply.
 
 :::{csv-table}
 :header: >
-: source, command, notes
+: Source, Command, Notes
 
 `sssd` journal, `sudo journalctl -u sssd`{l=shell}, Daemon start and configuration errors.
 Monitor process, `sudo cat /var/log/sssd/sssd.log`{l=shell}, Top-level SSSD process log.
@@ -421,7 +421,7 @@ Provided by the `openssh` charm, from
 
 :::{csv-table}
 :header: >
-: source, command, notes
+: Source, Command, Notes
 
 `ssh` journal, `sudo journalctl -u ssh`{l=shell}, Daemon start and configuration parse errors.
 Login attempts, `sudo cat /var/log/auth.log`{l=shell}, Accepted and failed logins including public key and password attempts.
@@ -476,7 +476,7 @@ unit log is the only record of what it did.
 
 :::{csv-table}
 :header: >
-: source, command, notes
+: Source, Command, Notes
 
 Job output path, `scontrol show job <job-ID> | grep -E 'StdOut|StdErr|WorkDir'`{l=shell}, Resolves the actual output paths for a running or recently completed job. Run from a login node.
 Job output path after completion, "`sacct -j <job-ID> --format JobID,WorkDir%80`{l=shell}", "`scontrol` drops job records after `MinJobAge`. Use `sacct` for older jobs, then look for `slurm-<job-ID>.out` in `WorkDir`. The `%80` suffix widens the column so long paths are not truncated. Go to the [`sacct` documentation {octicon}`link-external`](https://slurm.schedmd.com/sacct.html)."
@@ -512,7 +512,7 @@ logs to an external syslog server, go to the
 
 :::{csv-table}
 :header: >
-: source, command, notes
+: Source, Command, Notes
 
 Unit log, `sudo cat /var/log/juju/unit-<application>-<unit-number>.log`{l=shell}, "Charm code output for a single unit. The first place to look when a unit is in `error` or `blocked`."
 Subordinate unit log, `sudo cat /var/log/juju/unit-apptainer-0.log`{l=shell}, "Subordinates such as `apptainer`, `sssd`, `openssh` and `filesystem-client` write their own unit log on the principal's machine."
@@ -530,7 +530,7 @@ access.
 
 :::{csv-table}
 :header: >
-: command, purpose
+: Command, Purpose
 
 `juju debug-log`{l=shell}, "Live tail of all agent logs in the current model, starting from the last 10 lines."
 `juju debug-log --replay`{l=shell}, Full retained history rather than only new entries.
