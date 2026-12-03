@@ -11,7 +11,7 @@ Design decisions behind how a Charmed HPC cluster is structured and operated.
 - {ref}`explanation-job-email-notifications`
 - {ref}`explanation-lustre`
 
-## Logging
+## Troubleshooting
 
 Where cluster logs are located, how to read them, and how verbosity and retention are controlled when inspecting a cluster directly rather than through COS.
 
