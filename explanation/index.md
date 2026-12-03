@@ -11,6 +11,12 @@ Design decisions behind how a Charmed HPC cluster is structured and operated.
 - {ref}`explanation-job-email-notifications`
 - {ref}`explanation-lustre`
 
+## Logging
+
+Where cluster logs are located, how to read them, and how verbosity and retention are controlled when inspecting a cluster directly rather than through COS.
+
+- {ref}`explanation-logging`
+
 ## Cryptography, authentication, and security
 
 Security protocols, authentication mechanisms, and hardening measures that protect your cluster and communication between its components.
@@ -39,6 +45,7 @@ GPUs <gpus>
 High Availability <high-availability>
 Interconnects <interconnects>
 Instance auto-reboots <reboot-timing.md>
+Logging <logging>
 Key rotation <key-rotation>
 Lustre <lustre>
 Security hardening guidelines <hardening>
