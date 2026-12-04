@@ -29,4 +29,4 @@ reference/glossary/ reference/index/
 
 reference/hardening/ explanation/hardening/
 
-reference/log-locations/ reference/logging/
+release-notes/1.0-rc/ release-notes/1.0-rc1/

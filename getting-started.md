@@ -136,20 +136,19 @@ Then, use `juju deploy`{l=shell} to deploy `sackd`, `slurmctld`, and `slurmd`:
 :::{code-block} shell
 juju deploy slurmctld \
   --base ubuntu@26.04 \
-  --channel latest/edge \
+  --channel 25.11/stable \
   --constraints="virt-type=virtual-machine"
 
 juju deploy slurmd compute \
   --num-units 2 \
   --base ubuntu@26.04 \
-  --channel latest/edge \
+  --channel 25.11/stable \
   --config default-node-state=idle \
   --constraints="virt-type=virtual-machine"
 
 juju deploy sackd login \
   --base ubuntu@26.04 \
-  --channel latest/edge \
-  --config default-node-state=idle \
+  --channel 25.11/stable \
   --constraints="virt-type=virtual-machine"
 :::
 
@@ -180,7 +179,7 @@ juju deploy ceph-fs \
 
 juju deploy filesystem-client scratch \
   --base ubuntu@26.04 \
-  --channel latest/edge \
+  --channel latest/stable \
   --config mountpoint=/scratch
 :::
 
@@ -215,12 +214,12 @@ Model  Controller              Cloud/Region         Version  SLA          Timest
 slurm  charmed-hpc-controller  localhost/localhost  3.6.28   unsupported  20:28:33-06:00
 
 App                 Version  Status  Scale  Charm              Channel             Rev  Exposed  Message
-ceph-fs             20.2.0   active      1  ceph-fs            tentacle/candidate  449  no       Unit is ready
+ceph-fs             20.2.0   active      1  ceph-fs            tentacle/candidate  495  no       Unit is ready
 microceph                    active      1  microceph          tentacle/stable     327  no       (workload) charm is ready
-login               25.11.2  active      1  sackd              latest/edge          89  no
-scratch                      active      3  filesystem-client  latest/edge          37  no       Integrated with `cephfs` provider
-slurmctld           25.11.2  active      1  slurmctld          latest/edge         167  no       primary - UP
-compute             25.11.2  active      2  slurmd             latest/edge         184  no
+login               25.11.2  active      1  sackd              25.11/stable         90  no
+scratch                      active      3  filesystem-client  latest/stable        42  no       Integrated with `cephfs` provider
+slurmctld           25.11.2  active      1  slurmctld          25.11/stable        168  no       primary - UP
+compute             25.11.2  active      2  slurmd             25.11/stable        185  no
 
 Unit                   Workload  Agent  Machine  Public address  Ports          Message
 ceph-fs/0*             active    idle   5        10.124.231.80                  Unit is ready
@@ -289,7 +288,7 @@ compiling, and then compile the _mpi_hello_world.c_ file by running the `mpicc` 
 
 :::{code-block} shell
 cd /scratch/mpi_example
-sudo apt install build-essential openmpi-bin libopenmpi-dev
+sudo apt -y install build-essential openmpi-bin libopenmpi-dev
 mpicc -o mpi_hello_world mpi_hello_world.c
 :::
 
@@ -352,7 +351,7 @@ return to that environment from within `login/0`, use the `exit`{l=shell} comman
 First, use `juju deploy`{l=shell} to deploy Apptainer:
 
 :::{code-block} shell
-juju deploy apptainer --channel latest/edge --base ubuntu@26.04
+juju deploy apptainer --channel 1/stable --base ubuntu@26.04
 :::
 
 Next, use `juju integrate`{l=shell} to integrate Apptainer with Slurm:
@@ -377,13 +376,13 @@ Model  Controller              Cloud/Region         Version  SLA          Timest
 slurm  charmed-hpc-controller  localhost/localhost  3.6.28   unsupported  21:13:47-06:00
 
 App                 Version  Status  Scale  Charm              Channel             Rev  Exposed  Message
-apptainer           1.4.5    active      3  apptainer          latest/edge          32  no
-ceph-fs             20.2.0   active      1  ceph-fs            tentacle/candidate  449  no       Unit is ready
+apptainer           1.4.5    active      3  apptainer          1/stable             39  no
+ceph-fs             20.2.0   active      1  ceph-fs            tentacle/candidate  495  no       Unit is ready
 microceph                    active      1  microceph          tentacle/stable     327  no       (workload) charm is ready
-login               25.11.2  active      1  sackd              latest/edge          89  no
-scratch                      active      3  filesystem-client  latest/edge          37  no       Integrated with `cephfs` provider
-slurmctld           25.11.2  active      1  slurmctld          latest/edge         167  no       primary - UP
-compute             25.11.2  active      2  slurmd             latest/edge         184  no
+login               25.11.2  active      1  sackd              25.11/stable         90  no
+scratch                      active      3  filesystem-client  latest/stable        42  no       Integrated with `cephfs` provider
+slurmctld           25.11.2  active      1  slurmctld          25.11/stable        168  no       primary - UP
+compute             25.11.2  active      2  slurmd             25.11/stable        185  no
 
 Unit                   Workload  Agent  Machine  Public address  Ports          Message
 ceph-fs/0*             active    idle   5        10.124.231.80                  Unit is ready
