@@ -37,7 +37,7 @@ For instructions on deploying the `lustre-server` charm and integrating with cli
 
 ### Package installation
 
-The Lustre server packages are installed from a PPA maintained by the Ubuntu HPC team located at [`ppa:ubuntu-hpc/lustre-2.17`](https://launchpad.net/~ubuntu-hpc/+archive/ubuntu/lustre-2.17) and containing the latest stable release supported by the charm. Setup of the PPA and package install are handled automatically by the charm during its `install` hook.
+The charm automatically installs the Lustre server packages from the Ubuntu Universe repository during its `install` hook.
 
 (explanation-lustre-lnet-configuration)=
 ### LNet configuration
