@@ -20,7 +20,7 @@ column shows the corresponding query to list the exported metrics in Prometheus 
 :header: >
 : charm, upstream docs, query
 
-slurmctld, [Documentation](https://slurm.schedmd.com/metrics.html), `{juju_charm="slurmctld"}`{l=javascript}
+slurmctld, [Documentation](https://slurm.schedmd.com/metrics.html), `{juju_application="slurmctld"}`{l=javascript}
 lustre-server, [Documentation](https://github.com/whamcloud/lustrefs-exporter), `{juju_application="lustre-server"}`{l=javascript}
 mysql, [Documentation](https://charmhub.io/mysql), `{juju_charm="mysql"}`{l=javascript}
 postgresql-k8s, [Documentation](https://charmhub.io/postgresql-k8s), `{juju_charm="postgresql-k8s"}`{l=javascript}
