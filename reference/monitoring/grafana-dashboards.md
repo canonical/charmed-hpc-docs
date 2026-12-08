@@ -2,7 +2,7 @@
 relatedlinks: "[Grafana&#32;dashboards&#32;documentation](https://grafana.com/docs/grafana/latest/dashboards/)"
 myst:
   html_meta:
-    description: Grafana dashboards provided by Charmed HPC, covering cluster, partition, node, MySQL, and Traefik metrics visualizations.
+    description: Grafana dashboards provided by Charmed HPC, covering cluster, partition, node, Lustre, MySQL, and Traefik metrics visualizations.
 ---
 
 (reference-monitoring-grafana-dashboards)=
@@ -56,6 +56,24 @@ The "Node Overview" dashboard provides a display of node-level metrics such as:
 - Total resource utilization on the node
 
 ![Grafana Node Overview dashboard showing node state, resource utilization, running jobs, and hardware configuration for a specific compute node](/reuse/reference/monitoring/node-overview.png)
+
+## Lustre server
+
+### Lustre Server Overview
+
+The "Lustre Server Overview" dashboard from the `lustre-server` charm provides a display of
+Lustre filesystem metrics such as:
+
+- Health of each Lustre server unit
+- Clients connected to each target
+- Space and inode usage for each MDT and OST
+- Total and per-OST read and write throughput
+- LNet traffic sent and received by each server unit
+
+Panels are grouped by Juju model and application, so multiple `lustre-server` applications
+can be monitored from the same dashboard.
+
+![Grafana Lustre Server Overview dashboard showing server health, connected clients, space and inode usage for each Lustre target, and OST throughput](/reuse/reference/monitoring/lustre-server-overview.png)
 
 ## MySQL
 

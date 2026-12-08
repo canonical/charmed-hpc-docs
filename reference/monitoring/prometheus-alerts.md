@@ -20,6 +20,28 @@ The tables below provide the following information:
 - **Severity**: the alert severity (`warning` or `critical`).
 ```
 
+## Lustre-server
+
+:::{list-table}
+:header-rows: 1
+
+* - Alert
+  - Description
+  - Severity
+* - `LustreServerUnhealthy`
+  - The Lustre `health_check` parameter on a server has reported an unhealthy state for more than 1 minute.
+  - critical
+* - `LustreTargetRecoveryStuck`
+  - A Lustre target has been in recovery for more than 15 minutes.
+  - warning
+* - `LustreTargetNearlyFull`
+  - A Lustre target has used more than 95% of its capacity for more than 15 minutes.
+  - critical
+* - `LustreTargetOutOfInodes`
+  - A Lustre target has used more than 95% of its inodes for more than 15 minutes.
+  - critical
+:::
+
 ## Sackd
 
 :::{list-table}

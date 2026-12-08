@@ -21,6 +21,7 @@ column shows the corresponding query to list the exported metrics in Prometheus 
 : charm, upstream docs, query
 
 slurmctld, [Documentation](https://slurm.schedmd.com/metrics.html), `{juju_charm="slurmctld"}`{l=javascript}
+lustre-server, [Documentation](https://github.com/whamcloud/lustrefs-exporter), `{juju_application="lustre-server"}`{l=javascript}
 mysql, [Documentation](https://charmhub.io/mysql), `{juju_charm="mysql"}`{l=javascript}
 postgresql-k8s, [Documentation](https://charmhub.io/postgresql-k8s), `{juju_charm="postgresql-k8s"}`{l=javascript}
 traefik-k8s, [Documentation](https://charmhub.io/traefik-k8s), `{juju_charm="traefik-k8s"}`{l=javascript}
@@ -36,3 +37,13 @@ The `slurmctld` charm exposes metrics related to:
 - Resource usage for each partition, node, Slurm account or user.
 - Cluster-wide information such as total CPU or memory utilization.
 - Scheduler information such scheduling cycle times and queue lengths.
+
+## Lustre server
+
+The `lustre-server` charm runs [lustrefs-exporter](https://github.com/whamcloud/lustrefs-exporter)
+on each unit, which exposes metrics related to:
+
+- Server health and LNet traffic for each unit.
+- Space and inode usage for each MDT and OST.
+- Read and write throughput for each OST.
+- Connected clients and recovery status for each target.

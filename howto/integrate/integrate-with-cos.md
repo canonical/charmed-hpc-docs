@@ -1,5 +1,5 @@
 ---
-relatedlinks: "[Get&#32;started&#32;with&#32;COS](https://documentation.ubuntu.com/observability/track-2/tutorial/installation/), [COS&#32;best&#32;practices](https://documentation.ubuntu.com/observability/track-2/reference/best-practices/), [Slurm&#32;metrics&#32;guide](https://slurm.schedmd.com/metrics.html)"
+relatedlinks: "[Get&#32;started&#32;with&#32;COS](https://documentation.ubuntu.com/observability/track-2/tutorial/installation/), [COS&#32;best&#32;practices](https://documentation.ubuntu.com/observability/track-2/reference/best-practices/), [Slurm&#32;metrics&#32;guide](https://slurm.schedmd.com/metrics.html), [lustrefs-exporter](https://github.com/whamcloud/lustrefs-exporter)"
 myst:
   html_meta:
     description: Instructions on how to integrate Charmed HPC with the Canonical Observability Stack (COS) to monitor your cluster by forwarding logs and metrics for interactive analysis.
@@ -26,6 +26,7 @@ To integrate Charmed HPC with COS, you will need:
 
 * An [isolated](https://charmhub.io/topics/canonical-observability-stack/reference/best-practices#deploy-in-isolation) [COS deployment](https://charmhub.io/topics/canonical-observability-stack/tutorials/install-microk8s) with [ingress](https://charmhub.io/topics/canonical-observability-stack/explanation/ingress) enabled
 * An active [Slurm deployment](#howto-deploy-deploy-slurm) in your [`charmed-hpc` machine cloud](#howto-initialize-machine-cloud)
+* Optionally, an active [Lustre deployment](#howto-deploy-deploy-lustre) to monitor your Lustre filesystem
 * The [Juju CLI client](https://documentation.ubuntu.com/juju/latest/user/howto/manage-juju/) installed on your machine
 * The [`jq` CLI command](https://jqlang.org/download/) installed on your machine
 
@@ -77,6 +78,21 @@ juju integrate opentelemetry-collector slurmd
 OpenTelemetry Collector will install itself on each unit of the `slurmctld` application
 to collect logs and metrics from the slurmctld service's metrics endpoint. It will also scrape
 the metrics endpoints provided by the `sackd` and `slurmd` applications.
+
+(howto-manage-integrate-with-cos-lustre)=
+### Integrate with Lustre
+
+If your cluster has a Lustre filesystem deployed with the `lustre-server` charm, also
+integrate OpenTelemetry Collector with the `lustre-server` application:
+
+:::{code-block} shell
+juju integrate opentelemetry-collector lustre-server
+:::
+
+OpenTelemetry Collector will install itself on each unit of the `lustre-server` application
+to scrape the [lustrefs-exporter](https://github.com/whamcloud/lustrefs-exporter) metrics
+endpoint. It will also forward the Lustre alert rules and
+the Grafana dashboard provided by the charm.
 
 (howto-integrate-test-connectivity-cos)=
 ## Test connectivity between Charmed HPC and COS
