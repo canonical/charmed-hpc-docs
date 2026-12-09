@@ -20,8 +20,10 @@ alongside it.
 Read logs with `juju exec`{l=shell} from the Juju controller. Unit names throughout this page, such as `slurmctld/0`, are the default application
 name and unit number. Substitute your own where your deployment differs:
 
-:::{note}
-`juju exec` runs commands as `root` on units through the Juju agent, not SSH, so the examples don't need `sudo` and work even when `sshd` is down. Use `juju ssh` for an interactive shell or to follow a
+:::{admonition} `juju exec` runs as root through the Juju agent, not SSH
+:class: note
+
+`juju exec` runs commands as `root` on units through the Juju agent, so the examples don't need `sudo` and work even when `sshd` is down. Use `juju ssh` for an interactive shell or to follow a
 log live, since `juju exec` returns output only once the command finishes.
 :::
 
@@ -35,7 +37,9 @@ Follow a log live, `juju ssh slurmctld/0 sudo tail -f /var/log/slurm/slurmctld.l
 List a unit's log directories, `juju exec --unit slurmctld/0 -- ls -la /var/log/slurm /var/log/juju`{l=shell}, "Which directories exist depends on the daemons the unit runs, for example `/var/log/sssd` on an `sssd` unit. The sections below list them for each source."
 :::
 
-:::{note}
+:::{admonition} Every charm also writes a Juju unit log
+:class: note
+
 Unless stated otherwise, every charm also writes a Juju unit log. Go to
 {ref}`explanation-logging-juju` for those locations, which apply to all charms on this page.
 :::
@@ -48,7 +52,7 @@ Provided by [`slurm-charms`](https://github.com/canonical/slurm-charms).
 At deployment time, the `slurmctld` charm writes the daemon log paths into `slurm.conf`, and
 `slurmdbd` does the same in `slurmdbd.conf`. All Slurm daemon logs live under `/var/log/slurm`.
 The Slurm services create this directory rather than the charms, so its files are not world-readable
-and need to be read them with `sudo`:
+and need to be read with `sudo`:
 
 :::{csv-table}
 :header: >
@@ -61,7 +65,9 @@ sackd, `sudo journalctl -u sackd`{l=shell}, No log file is configured by the cha
 slurmrestd, `sudo journalctl -u slurmrestd`{l=shell}, "No log file is configured by the charm. Output goes to journald."
 :::
 
-:::{note}
+:::{admonition} `slurmd` runs as `root`, so `slurmd.log` is root-owned while the other daemon logs belong to `slurm`
+:class: note
+
 `slurmctld` and `slurmdbd` run as the `slurm` user, but `slurmd` runs as `root`, so
 `slurmd.log` is root-owned while the other two are owned by `slurm`. Ownership and permissions
 come from the Slurm services rather than the charms.
@@ -77,7 +83,9 @@ Set the log path or verbosity through the general-purpose `slurm-conf-parameters
 `slurmdbd-conf-parameters` on `slurmdbd`. Both options pass any `slurm.conf` or `slurmdbd.conf`
 setting through to the daemon as shown in the sections below.
 
-:::{warning}
+:::{admonition} `slurm-conf-parameters` and `slurmdbd-conf-parameters` replace the whole override block rather than merging into it
+:class: warning
+
 Both `slurm-conf-parameters` and `slurmdbd-conf-parameters` replace the whole override block
 rather than merging into it. To add a setting, read the current value first and set the
 option to the existing entries plus the new one:
@@ -94,13 +102,12 @@ The same method can change `slurmdbd-conf-parameters` on the `slurmdbd` applicat
 :::
 
 :::{admonition} `slurm-conf-parameters` and `slurmdbd-conf-parameters` are application-level configurations
-
 :class: note
+
 Both `slurm-conf-parameters` and `slurmdbd-conf-parameters` are application-level configuration options. You set them once for each application, not for each
 unit. The charm applies the resulting config changes on the leader unit only (for example,
 `juju config slurmctld ...` is enacted by whichever `slurmctld` unit is leader, and the
-`slurmdbd` leader does the same for `slurmdbd-conf-parameters`. Non-leader units do not
-update the on-disk configuration files from these options.
+`slurmdbd` leader does the same for `slurmdbd-conf-parameters`. Non-leader unit configuration files are not updated from these options and do not need their configuration files updated.
 :::
 
 ### Scheduler logging
@@ -171,7 +178,9 @@ List the fields available to `--format` with `sacct --helpformat`{l=shell}. For 
 filters, output fields and job state codes, go to the
 [Slurm `sacct` documentation {octicon}`link-external`](https://slurm.schedmd.com/sacct.html).
 
-:::{note}
+:::{admonition} Each `sacct` call sends an RPC to `slurmdbd`, so avoid running it from loops or scripts
+:class: note
+
 Each `sacct` call sends a remote procedure call to `slurmdbd`. Slurm advises against running it
 from loops or scripts since enough concurrent calls can degrade the daemon. Go to
 [Performance {octicon}`link-external`](https://slurm.schedmd.com/sacct.html#SECTION_PERFORMANCE)
@@ -215,7 +224,9 @@ per-command rather than global: each of the two tools reads the `verbose` key fr
 section. To get debug output from both, set `verbose = true` under both
 `[slurm-spool-mail]` and `[slurm-send-mail]`.
 
-:::{warning}
+:::{admonition} Manually editing `slurm-mail.conf` is a stopgap that a charm update could silently undo
+:class: warning
+
 Manually editing a charm-managed file is a stopgap: `verbose` is not exposed as a charm config
 option. The charm rewrites only the SMTP settings in `[slurm-send-mail]` and re-initializes the
 file from defaults if that section is missing, so manual edits survive charm events in current
@@ -304,7 +315,9 @@ juju config nfs-server-proxy
 juju config lustre-server-proxy
 :::
 
-:::{warning}
+:::{admonition} `juju config cephfs-server-proxy` prints the Cephx key in plain text
+:class: warning
+
 The `cephfs-server-proxy` charm holds a Cephx key in its `auth-info` option which
 `juju config cephfs-server-proxy`{l=shell} prints in plain text. Read it only where that is
 acceptable, or read the individual non-secret options instead:
@@ -363,7 +376,9 @@ juju config authentik-ldap-outpost log_level=debug
 `authentik-worker` and `authentik-ldap-outpost` accept `debug`, `info`, `warning`, `error` and
 `critical`. `authentik-server` accepts the same levels and `trace`.
 
-:::{warning}
+:::{admonition} `trace` on `authentik-server` may record sensitive data such as session cookies
+:class: warning
+
 `trace` on `authentik-server` may record sensitive data such as session cookies. Do not leave
 it enabled in production.
 :::
@@ -401,7 +416,9 @@ open `/etc/sssd/sssd.conf` and add `debug_level = 6` under the `[sssd]` section 
 juju exec --unit sssd/0 -- systemctl restart sssd
 :::
 
-:::{warning}
+:::{admonition} The charm rewrites `/etc/sssd/sssd.conf` on integration events, discarding manual edits
+:class: warning
+
 The charm rewrites `/etc/sssd/sssd.conf` on every `ldap` and `certificates` integration event,
 so a manual edit is lost the next time one fires. Treat this as a temporary diagnostic measure.
 :::
@@ -456,7 +473,9 @@ Revert when finished:
 juju config openssh --reset log-level
 :::
 
-:::{warning}
+:::{admonition} `debug` and above may record sensitive user data
+:class: warning
+
 `debug` and above may record sensitive user data. Do not leave these levels enabled in
 production.
 :::
@@ -487,7 +506,9 @@ Verbose runtime output, `apptainer --debug exec <container-name> echo ok`{l=shel
 Installed version, `apptainer --version`{l=shell}, Confirms the charm installed the runtime.
 :::
 
-:::{note}
+:::{admonition} `/etc/slurm/oci.conf` is written by `slurmctld` from configuration published by the `apptainer` leader
+:class: note
+
 `/etc/slurm/oci.conf` is written by the `slurmctld` charm from configuration that the
 `apptainer` leader unit publishes over the `oci-runtime` integration. If the file is missing or
 stale, check the unit logs of both applications:
@@ -563,7 +584,9 @@ Revert when finished:
 juju model-config --reset logging-config
 :::
 
-:::{warning}
+:::{admonition} `DEBUG` logging on `slurmctld` generates a high volume of output in large clusters
+:class: warning
+
 `DEBUG` logging on `slurmctld` generates a high volume of log output in large clusters since
 several handlers log the full Slurm configuration. Avoid leaving it enabled.
 :::
@@ -603,7 +626,9 @@ such as `authn_token_created:slurm-auth` or `authn_token_deleted:slurm-jwt`. A k
 appears as a `created` event followed later by a `deleted` event rather than a single rotation
 event.
 
-:::{note}
+:::{admonition} Security events can appear on any Slurm charm, not just `slurmctld`
+:class: note
+
 Key handling lives in code shared by all the Slurm charms so these events can appear on
 `sackd`, `slurmd`, `slurmdbd` and `slurmrestd` as well as `slurmctld`. Omit `--include` when
 searching or filter for each application once you know where to look.
