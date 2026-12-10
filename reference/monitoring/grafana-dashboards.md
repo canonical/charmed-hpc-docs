@@ -59,8 +59,6 @@ The "Node Overview" dashboard provides a display of node-level metrics such as:
 
 ## Lustre server
 
-### Lustre Server Overview
-
 The "Lustre Server Overview" dashboard from the `lustre-server` charm provides a display of
 Lustre filesystem metrics such as:
 

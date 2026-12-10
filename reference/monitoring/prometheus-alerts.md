@@ -20,7 +20,7 @@ The tables below provide the following information:
 - **Severity**: the alert severity (`warning` or `critical`).
 ```
 
-## Lustre-server
+## Lustre server
 
 :::{list-table}
 :header-rows: 1
