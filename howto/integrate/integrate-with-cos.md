@@ -50,6 +50,7 @@ not `cos-controller`, or the name of your model is not `cos`, substitute `cos-co
 and `cos` with the names of your COS controller and model in the commands below.
 :::
 
+(howto-manage-integrate-with-cos-deploy-otelcol)=
 ## Deploy OpenTelemetry Collector
 
 First, use `juju deploy`{l=shell} to deploy OpenTelemetry Collector in the `slurm`
@@ -81,6 +82,11 @@ the metrics endpoints provided by the `sackd` and `slurmd` applications.
 
 (howto-manage-integrate-with-cos-lustre)=
 ### Integrate with Lustre
+
+These steps require OpenTelemetry Collector to be deployed in the same model as your
+`lustre-server` application, as described in
+{ref}`Deploy OpenTelemetry Collector <howto-manage-integrate-with-cos-deploy-otelcol>`. Complete
+the remaining sections of this guide afterwards to connect OpenTelemetry Collector to COS.
 
 If your cluster has a Lustre filesystem deployed with the `lustre-server` charm, also
 integrate OpenTelemetry Collector with the `lustre-server` application:

@@ -160,4 +160,4 @@ Confirm the output resembles the example above, indicating that the client can a
 ## Next steps
 
 To monitor your Lustre filesystem with metrics, alerts, and dashboards, see
-{ref}`howto-manage-integrate-with-cos-lustre`.
+{ref}`Integrate COS with Lustre <howto-manage-integrate-with-cos-lustre>`.
