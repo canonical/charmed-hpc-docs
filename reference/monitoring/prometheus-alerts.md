@@ -34,11 +34,17 @@ The tables below provide the following information:
 * - `LustreTargetRecoveryStuck`
   - A Lustre target has been in recovery for more than 15 minutes.
   - warning
-* - `LustreTargetNearlyFull`
-  - A Lustre target has used more than 95% of its capacity for more than 15 minutes.
+* - `LustreOSTNearlyFull`
+  - A Lustre OST has used more than 95% of its capacity for more than 15 minutes.
   - critical
-* - `LustreTargetOutOfInodes`
-  - A Lustre target has used more than 95% of its inodes for more than 15 minutes.
+* - `LustreMDTNearlyFull`
+  - A Lustre MDT has used more than 95% of its capacity for more than 15 minutes.
+  - critical
+* - `LustreOSTOutOfInodes`
+  - A Lustre OST has used more than 90% of its objects for more than 15 minutes.
+  - critical
+* - `LustreMDTOutOfInodes`
+  - A Lustre MDT has used more than 90% of its inodes for more than 15 minutes.
   - critical
 :::
 
