@@ -141,6 +141,8 @@ cephfs
 cephx
 Cephx
 fsid
+inode
+inodes
 ldiskfs
 LNDs
 LNet
