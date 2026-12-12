@@ -42,7 +42,7 @@ on a Charmed HPC cluster deployed on Microsoft Azure, with the following specifi
 :::{csv-table}
 :name: performance-cluster
 :header: >
-: application, VM size, charm, channel, revision
+: Application, VM size, Charm, Channel, Revision
 
 `login`, 1x `Standard_D2as_v6`, sackd, edge, 13
 `slurmctld`, 1x `Standard_D2as_v6`, slurmctld, edge, 95
@@ -80,7 +80,7 @@ The results presented are the best performance achieved by the corresponding met
 
 :::{csv-table}
 :header: >
-: metric, VM size, result, unit, note
+: Metric, VM size, Result, Unit, Note
 
 Tesla T4 single precision, 1x `Standard_NC4as_T4_v3`, 4454, Gflops/s,
 Tesla T4 double precision, 1x `Standard_NC4as_T4_v3`, 252, Gflops/s,
