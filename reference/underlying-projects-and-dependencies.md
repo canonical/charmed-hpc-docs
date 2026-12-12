@@ -22,7 +22,7 @@ Core projects are projects that are maintained directly as part of Charmed HPC.
 
 :::{csv-table}
 :header: >
-: project, source code, bug report
+: Project, Source code, Bug report
 :widths: 15, 10, 10
 
 slurm-charms, [Source](https://github.com/canonical/slurm-charms), [Issue tracker](https://github.com/canonical/slurm-charms/issues)
@@ -41,7 +41,7 @@ are not maintained directly as part of Charmed HPC.
 
 :::{csv-table}
 :header: >
-: project, source code, bug report
+: Project, Source code, Bug report
 :widths: 15, 10, 10
 
 juju, [Source](https://github.com/juju/juju), [Issue tracker](https://github.com/juju/juju/issues)
@@ -62,7 +62,7 @@ are not maintained directly as part of Charmed HPC.
 
 :::{csv-table}
 :header: >
-: project, source code, bug report
+: Project, Source code, Bug report
 :widths: 15, 10, 10
 
 opentelemetry-collector, [Source](https://github.com/canonical/opentelemetry-collector-operator), [Issue tracker](https://github.com/canonical/opentelemetry-collector-operator/issues)
@@ -96,7 +96,7 @@ A charm does not have any modifiable configuration options or runnable actions i
 
 :::{csv-table}
 :header: >
-: charm, configuration options, actions
+: Charm, Configuration options, Actions
 :widths: 15, 10, 10
 
 [sackd](https://charmhub.io/sackd)
@@ -119,7 +119,7 @@ A charm does not have any modifiable configuration options or runnable actions i
 
 :::{csv-table}
 :header: >
-: charm, configuration options, actions
+: Charm, Configuration options, Actions
 :widths: 15, 10, 10
 
 [authentik-server](https://charmhub.io/authentik-server), [Options](https://charmhub.io/authentik-server/configurations), [Actions](https://charmhub.io/authentik-server/actions)
@@ -142,7 +142,7 @@ Integrations were formerly known as relations.
 
 :::{csv-table}
 :header: >
-: integration, interface implementation
+: Integration, Interface implementation
 :widths: 15, 10
 
 sackd, [Implementation](https://github.com/canonical/slurm-charms/blob/main/internal/sackd-interface/README.md)

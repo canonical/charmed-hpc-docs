@@ -36,7 +36,7 @@ Charmed HPC can be deployed on a variety of backing clouds. Security documentati
 
 :::{csv-table}
 :header: >
-: cloud, security guide
+: Cloud, Security guide
 
 AWS, "[Security, Identity & Compliance](https://aws.amazon.com/architecture/security-identity-compliance/), [AWS security credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds.html)"
 Azure, "[Security best practices and patterns](https://learn.microsoft.com/en-us/azure/security/fundamentals/best-practices-and-patterns), [Managed identities for Azure resources](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/)"
@@ -63,7 +63,7 @@ For cloud-specific resources, see:
 
 :::{csv-table}
 :header: >
-: cloud, security guide
+: Cloud, Security guide
 
 AWS, "[The Amazon EC2 cloud and Juju](https://canonical.com/juju/docs/juju-cli/latest/reference/cloud/list-of-supported-clouds/amazon-ec2), [Juju AWS Permissions](https://discourse.charmhub.io/t/juju-aws-permissions/5307)"
 Azure, "[The Microsoft Azure cloud and Juju](https://documentation.ubuntu.com/juju/latest/reference/cloud/list-of-supported-clouds/the-microsoft-azure-cloud-and-juju/), [How to use Juju with Microsoft Azure ](https://discourse.charmhub.io/t/how-to-use-juju-with-microsoft-azure/15219)"
