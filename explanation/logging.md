@@ -354,7 +354,7 @@ juju switch <k8s-controller>:identity
 
 :::{csv-table}
 :header: >
-: Source, Location or Command, Notes
+: Source, Location or command, Notes
 
 Charm logs, `juju debug-log --replay --include authentik-server`{l=shell}, "Charm-side events for any of the three applications. Works as for machine charms. Go to {ref}`explanation-logging-juju`."
 Server workload, `kubectl -n identity logs pods/authentik-server-0 -c authentik`{l=shell}, "Web server and API output. Requires `kubectl` access to the `charmed-hpc-k8s` cloud. The unit's charm container is `-c charm`."
