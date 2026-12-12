@@ -18,7 +18,7 @@ column shows the corresponding query to list the exported metrics in Prometheus 
 
 :::{csv-table}
 :header: >
-: charm, upstream docs, query
+: Charm, Upstream docs, Query
 
 slurmctld, [Documentation](https://slurm.schedmd.com/metrics.html), `{juju_charm="slurmctld"}`{l=javascript}
 mysql, [Documentation](https://charmhub.io/mysql), `{juju_charm="mysql"}`{l=javascript}
