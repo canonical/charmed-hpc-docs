@@ -16,7 +16,7 @@ For the on-disk location of these logs, and for services that do not export to L
 
 :::{csv-table}
 :header: >
-: charm, query
+: Charm, Query
 
 <!-- TODO: track https://github.com/canonical/grafana-agent-operator/issues/46 to use juju labels instead of filenames -->
 slurmctld, `{juju_charm="opentelemetry-collector"} | filename =~ ".*/var/log/slurm/slurmctld.*"`{l=shell}
