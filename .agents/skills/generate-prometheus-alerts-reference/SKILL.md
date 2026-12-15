@@ -16,6 +16,7 @@ Use the GitHub MCP server tools (`mcp_github_get_file_contents`) to scan the fol
 2. `canonical/sssd-operator` — look under `src/cos/alert_rules/prometheus/`
 3. `canonical/filesystem-charms` — look inside each charm directory under `charms/*/src/cos/alert_rules/prometheus/`
 4. `canonical/apptainer-operator` — look under `src/cos/alert_rules/prometheus/`
+5. `canonical/lustre-server-operator` — look under `src/cos/alert_rules/prometheus/`
 
 Alert rule files use the `.rule` or `.rules` extension and are in YAML format.
 
@@ -59,7 +60,7 @@ groups:
    - `labels.severity` — the severity level (e.g. "warning", "critical")
    - `annotations.summary` or `annotations.description` — a human-readable description of when the alert fires
 
-3. **Group alerts by charm** — Organise the collected alerts by the charm that provides them (e.g. `slurmctld`, `slurmd`, `sssd`).
+3. **Group alerts by charm** — Organise the collected alerts by the charm that provides them (e.g. `slurmctld`, `slurmd`, `sssd`, `lustre-server`).
 
 4. **Generate the documentation page** — Write the file `reference/monitoring/prometheus-alerts.md` using the format specified below.
 

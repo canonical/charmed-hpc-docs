@@ -156,3 +156,8 @@ lmm_stripe_offset: 1
 :::
 
 Confirm the output resembles the example above, indicating that the client can access the Lustre filesystem and communicate with its metadata and storage services. For further Lustre administration commands, refer to the [Lustre Operations Manual - Part III. Administering Lustre](https://doc.lustre.org/lustre_manual.xhtml#part3).
+
+## Next steps
+
+To monitor your Lustre filesystem with metrics, alerts, and dashboards, see
+{ref}`Integrate COS with Lustre <howto-manage-integrate-with-cos-lustre>`.

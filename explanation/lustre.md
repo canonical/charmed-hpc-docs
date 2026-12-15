@@ -115,5 +115,16 @@ The charm runs health checks during its [`update-status`](https://canonical.com/
 - Peer relation data is present and consistent.
 - Required kernel modules are loaded.
 - Lustre MGS+MDS and OSS service mount points are present under `/mnt` and currently mounted.
+- The lustrefs-exporter service is running.
 
 If all health checks pass while the unit is in a `BlockedStatus`, the unit is restored to `ActiveStatus`.
+
+### Monitoring
+
+The charm installs [lustrefs-exporter](https://github.com/whamcloud/lustrefs-exporter) on each
+unit, which serves Lustre metrics in Prometheus format on port `32221`. The charm's `cos-agent`
+endpoint lets [OpenTelemetry Collector](https://charmhub.io/opentelemetry-collector) forward
+these metrics, along with Lustre alert rules and a Grafana dashboard, to the Canonical
+Observability Stack (COS).
+
+For instructions on integrating Lustre with COS, see {ref}`howto-manage-integrate-with-cos-lustre`.
