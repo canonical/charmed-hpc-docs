@@ -8,7 +8,7 @@ TODO:
 
 :::{csv-table}
 :header: >
-: cloud, interconnect, instance availability, subnet management, deployment notes for charmed hpc
+: Cloud, Interconnect, Instance availability, Subnet management, Deployment notes for Charmed HPC
 
 [Microsoft Azure](https://portal.azure.com), [InfiniBand](https://learn.microsoft.com/en-us/azure/virtual-machines/setup-infiniband), [RDMA-capable instances](https://learn.microsoft.com/en-us/azure/virtual-machines/setup-infiniband#rdma-capable-instances), Provided by cloud, VMs in the same [availability set](https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview) have the same InfiniBand PKEY.<br><br>All units in a Juju application are deployed in the same availability set automatically.
 :::
